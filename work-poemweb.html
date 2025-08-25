@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Doto:wght,ROND@100..900,0..100&display=swap" rel="stylesheet">
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" type="text/css" href="style.css" />
+  <link rel="icon" type="image/png" href="logo/logo.png" />
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+  <title>Petals & Promises</title>
+
+  <style>
+    @media (max-width: 1440px) and (min-width: 1025px) {
+      .large-text {
+        font-size: clamp(6rem, 10vw, 8rem) !important;
+      }
+    }
+
+    @media (max-width: 1024px) and (min-width: 769px) {
+      .large-text {
+        font-size: clamp(4rem, 10vw, 6rem) !important;
+      }
+    }
+
+    /* Mobile - 768px and below */
+    @media (max-width: 768px) {
+
+      /* Limit the pixel background for mobile */
+      .background {
+        height: 50vh !important;
+        min-height: 350px;
+        overflow: hidden;
+        position: absolute;
+        top: 0;
+        left: 0;
+      }
+
+      .large-text {
+        font-size: clamp(3rem, 10vw, 5rem) !important;
+      }
+
+      .container {
+        margin-top: 5rem;
+        margin-bottom: 2.5rem;
+      }
+
+      .description {
+        max-width: 95%;
+        margin: 20px auto;
+        padding: 15px;
+      }
+
+      .description h2 {
+        font-size: 20px;
+        margin-bottom: 30px;
+        margin-top: 30px;
+        text-align: center;
+      }
+
+      .description p {
+        font-size: 14px;
+        line-height: 1.5;
+        text-align: justify;
+      }
+
+      .btn-container {
+        margin-top: 1.2rem;
+        gap: 10px;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .btn {
+        padding: 10px 20px;
+        font-size: 14px;
+        width: 80%;
+        max-width: 200px;
+      }
+
+      nav {
+        display: none !important;
+      }
+
+      .mobile-back-btn {
+        display: block !important;
+      }
+
+      .cursor {
+        display: none;
+      }
+
+      /* Fix transition for mobile */
+      .transition {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: 999999999999;
+      }
+
+      .block {
+        width: 20%;
+        height: 50vh;
+      }
+
+      /* Footer fixes */
+      footer {
+        margin-top: 4rem;
+        text-align: center;
+        padding: 1rem;
+      }
+
+      .text3 {
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+      }
+
+      .text4 ul {
+        gap: 1rem !important;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+    }
+
+    /* Small Mobile - 425px and below */
+    @media (max-width: 425px) {
+
+      /* Limit the pixel background for small mobile */
+      .background {
+        height: 45vh !important;
+        min-height: 300px;
+        overflow: hidden;
+        position: absolute;
+        top: 0;
+        left: 0;
+      }
+
+      body {
+        overflow-x: hidden;
+        margin: 0;
+        padding: 0;
+      }
+
+      .reveal-icon {
+        font-size: 1.4rem !important;
+      }
+
+      .large-text {
+        font-size: clamp(1rem, 11vw, 3.2rem) !important;
+        font-weight: bold;
+        margin: 0;
+        letter-spacing: -5px;
+      }
+
+      .small-text {
+        font-size: clamp(0.1rem, 3vw, 0.5rem) !important;
+      }
+
+
+      .btn-container {
+        margin-top: 1rem;
+        gap: 8px;
+        justify-content: center;
+      }
+
+      .btn {
+        padding: 8px 16px;
+        font-size: 13px;
+        width: 90%;
+        max-width: 180px;
+        z-index: 10;
+      }
+
+      .mobile-back-btn {
+        display: block !important;
+      }
+
+      .mobile-back-btn a {
+        width: clamp(20vw, 50px, 30vw);
+
+      }
+
+      /* Ensure full-width transition */
+      .transition {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw !important;
+        height: 100vh !important;
+        z-index: 999999999999;
+      }
+
+      .transition-row {
+        width: 100% !important;
+        height: 50vh !important;
+      }
+
+      .block {
+        width: 20% !important;
+        height: 100% !important;
+      }
+
+      /* Footer fixes for mobile */
+      footer {
+        margin-top: 3rem;
+        text-align: center;
+        padding: 1rem 0.5rem;
+        width: 100%;
+      }
+
+      .text3 {
+        font-size: 0.8rem;
+        margin-bottom: 1rem;
+        text-align: center;
+      }
+
+      .text4 {
+        width: 100%;
+        padding: 0 1rem;
+      }
+
+      .text4 ul {
+        gap: 0.8rem !important;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: 1rem !important;
+      }
+
+      .text4 a {
+        font-size: 0.8rem;
+        padding: 0.2rem 0.4rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <section class="section">
+    <div id="background" class="background">
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="transition">
+    <div class="transition-row row-1">
+      <div class="block"></div>
+      <div class="block"></div>
+      <div class="block"></div>
+      <div class="block"></div>
+      <div class="block"></div>
+    </div>
+    <div class="transition-row row-2">
+      <div class="block"></div>
+      <div class="block"></div>
+      <div class="block"></div>
+      <div class="block"></div>
+      <div class="block"></div>
+    </div>
+  </div>
+
+  <!-- Back to home button for mobile -->
+  <div class="mobile-back-btn" style="display: none;">
+    <a href="index.html" style="
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: rgba(243, 242, 241, 0.9);
+      padding: 0.8em 1.2em;
+      border-radius: 25px;
+      text-decoration: none;
+      color: #000;
+      font-weight: bold;
+      font-size: 0.9rem;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+      transition: all 0.3s ease;
+    ">← Home</a>
+  </div>
+
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="./contact.html">Contact</a></li>
+    </ul>
+    <span></span>
+  </nav>
+
+  <div class="cursor" id="cursor"></div>
+
+  <div class="container">
+    <div class="container">
+      <p class="large-text">PETAL</p>
+      <span class="small-text" id="webdev">WEB</span>
+    </div>
+    <div class="container">
+      <p class="large-text">S & PROMISES</p>
+      <span class="small-text" id="portfolio">DEVELOPMENT</span>
+    </div>
+  </div>
+
+  <div class="containerr" id="cont">
+    <i class="bx bxl-html5 reveal-icon"></i>
+    <i class="bx bxl-css3 reveal-icon"></i>
+    <i class="bx bxl-javascript reveal-icon"></i>
+  </div>
+  <section class="description">
+    <h2 class="autoShow">About</h2>
+    <p class="autoShow">
+      This website is an assignment focused on creating a web-based poem. The poem was generated by Deepseek using a
+      custom prompt to capture the character Elysia from Honkai Impact 3rd, highlighting her traits and life events
+      within a set word limit. Through design choices and the use of GSAP for advanced animations, I aimed to reflect
+      her personality and atmosphere, making the experience more vivid and engaging.
+    </p>
+
+    <h2 class="autoShow">Hardships</h2>
+    <p class="autoShow">
+      The most challenging bottleneck of this project was getting different animations to run independently in
+      JavaScript. Since this was my first time using GSAP, its timeline system was quite confusing, and I even had to
+      reach out to the GSAP community for guidance. In the end, though, I managed to make everything work and gained
+      valuable experience through the process.
+    </p>
+    <div class="btn-container autoShow">
+      <a href="https://github.com/pobtion/A1_s4133274_LeNgoCatKhanh.git" target="_blank" class="btn github-btn">
+        View on GitHub
+      </a>
+      <a href="https://petals-promises.netlify.app/" target="_blank" class="btn live-btn">
+        Live Demo
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="text3">© Pobtion 2025</div>
+
+    <div class="text4">
+      <ul>
+        <li>
+          <a href="https://vsco.co/bobtrahan/gallery" target="_blank">VSCO</a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/khanh-le-2b836a23a/" target="_blank">LinkedIn</a>
+        </li>
+        <li>
+          <a href="mailto:pobtion@gmail.com" target="_blank">Mail</a>
+        </li>
+      </ul>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</body>
+</html>

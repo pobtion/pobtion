@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Doto:wght,ROND@100..900,0..100&display=swap" rel="stylesheet">
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" type="text/css" href="style.css" />
+  <link rel="icon" type="image/png" href="logo/logo.png" />
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+  <title>H.B.O</title>
+</head>
+
+<body>
+  <style>
+    @media (max-width: 768px) {
+      .cursor,
+      nav {
+        display: none;
+      }
+
+      .container {
+        margin-top: 5rem;
+        margin-bottom: 2.5rem;
+      }
+
+      .mobile-back-btn {
+        display: block !important;
+      }
+
+      .description {
+        max-width: 95%;
+        margin: 20px auto;
+        padding: 15px;
+      }
+
+      .description h2 {
+        font-size: 20px;
+        margin-bottom: 30px;
+        margin-top: 30px;
+      }
+
+      .description p {
+        font-size: 14px;
+        line-height: 1.6;
+        margin: 0 1rem;
+      }
+
+      .popup-content {
+        padding: 10px;
+        width: 95%;
+      }
+
+      .close-popup {
+        top: 10px;
+        right: 15px;
+        font-size: 30px;
+      }
+
+      .popup-content img {
+        max-height: 85%;
+      }
+
+      /* Footer fixes */
+      footer {
+        margin-top: 4rem;
+      }
+
+      .text3 {
+        font-size: 0.9rem;
+        padding: 1rem;
+      }
+
+      .text4 ul {
+        gap: 6rem;
+        margin-bottom: 1.5rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 425px) {
+      .reveal-icon {
+        font-size: 1.4rem !important;
+      }
+
+      .large-text {
+        font-size: clamp(3rem, 30vw, 7rem) !important;
+        font-weight: bold;
+        margin: 0;
+        letter-spacing: -5px;
+      }
+
+      .small-text {
+        font-size: clamp(0.1rem, 3vw, 0.5rem) !important;
+      }
+
+      .slider {
+        --width: 18.75rem;
+        --height: 11.625rem;
+      }
+
+      .popup-content {
+        padding: 5px;
+        width: 98%;
+      }
+
+      .close-popup {
+        font-size: 25px;
+      }
+
+      /* Footer fixes for mobile */
+      footer {
+        margin-top: 0;
+      }
+
+      .text3 {
+        font-size: 0.8rem;
+        padding: 0.8rem;
+      }
+
+      .text4 {
+        padding: 1rem;
+      }
+
+      .text4 ul {
+        gap: 1rem;
+        margin-bottom: 1rem;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .text4 a {
+        padding: 0.1rem 0.15rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+
+  <section class="section">
+    <div id="background" class="background">
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="transition">
+    <div class="transition-row row-1">
+      <div class="block"></div>
+      <div class="block"></div>
+      <div class="block"></div>
+      <div class="block"></div>
+      <div class="block"></div>
+    </div>
+    <div class="transition-row row-2">
+      <div class="block"></div>
+      <div class="block"></div>
+      <div class="block"></div>
+      <div class="block"></div>
+      <div class="block"></div>
+    </div>
+  </div>
+
+  <!-- Back to home button for mobile -->
+  <div class="mobile-back-btn" style="display: none;">
+    <a href="index.html" style="
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: rgba(243, 242, 241, 0.9);
+      padding: 0.8em 1.2em;
+      border-radius: 25px;
+      text-decoration: none;
+      color: #000;
+      font-weight: bold;
+      font-size: 0.9rem;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+      transition: all 0.3s ease;
+    ">← Home</a>
+  </div>
+
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="./contact.html">Contact</a></li>
+    </ul>
+    <span></span>
+  </nav>
+
+  <div class="cursor" id="cursor"></div>
+
+  <div class="container">
+    <div class="container">
+      <p class="large-text">H.B</p>
+      <span class="small-text" id="webdev">GRAPHIC</span>
+    </div>
+    <div class="container">
+      <p class="large-text">.O</p>
+      <span class="small-text" id="portfolio">DESIGN</span>
+    </div>
+  </div>
+
+  <div class="containerr" id="cont">
+    <i class="bx bxl-adobe reveal-icon"></i>
+  </div>
+
+  <section class="description">
+    <h2 class="autoShow">About</h2>
+    <p class="autoShow">
+      H.B.O Project is a nonprofit organization dedicated to educating young people about health and beauty. Founded in 2022 by students of Le Hong Phong High School for the Gifted, the project has organized numerous fundraising events that attract large numbers of students, raising funds for charitable organizations and shelters.
+    </p>
+
+    <h2 class="autoShow">My Role</h2>
+    <p class="autoShow">
+      As a Lead Designer, I was responsible for creating daily social media posts on health and beauty topics and also served as the main photographer for the project’s events.
+    </p>
+  </section>
+
+  <!-- image auto slider -->
+  <main>
+    <div class="slider" style="
+            --width: 60vw;
+            --height: 500px;
+            --quantity: 13;
+        ">
+      <div class="list">
+        <div class="item" style="--position: 1"><img src="slider-hbo/bp1.png" alt="Black Pink 1" class="slider-image">
+        </div>
+        <div class="item" style="--position: 2"><img src="slider-hbo/bp2.png" alt="Black Pink 2" class="slider-image">
+        </div>
+        <div class="item" style="--position: 3"><img src="slider-hbo/bp3.png" alt="Black Pink 3" class="slider-image">
+        </div>
+        <div class="item" style="--position: 4"><img src="slider-hbo/bp4.png" alt="Black Pink 4" class="slider-image">
+        </div>
+        <div class="item" style="--position: 5"><img src="slider-hbo/concert1.png" alt="Ticket 1" class="slider-image">
+        </div>
+        <div class="item" style="--position: 6"><img src="slider-hbo/concert2.png" alt="Ticket 2" class="slider-image">
+        </div>
+        <div class="item" style="--position: 7"><img src="slider-hbo/corticoid-01.png" alt="Corticoid 1"
+            class="slider-image"></div>
+        <div class="item" style="--position: 8"><img src="slider-hbo/corticoid-02.png" alt="Corticoid 2"
+            class="slider-image"></div>
+        <div class="item" style="--position: 9"><img src="slider-hbo/corticoid-03.png" alt="Corticoid 3"
+            class="slider-image"></div>
+        <div class="item" style="--position: 10"><img src="slider-hbo/corticoid-04.png" alt="Corticoid 4"
+            class="slider-image"></div>
+        <div class="item" style="--position: 11"><img src="slider-hbo/breakout-01.png" alt="Breakout 1"
+            class="slider-image"></div>
+        <div class="item" style="--position: 12"><img src="slider-hbo/breakout-02.png" alt="Breakout 2"
+            class="slider-image"></div>
+        <div class="item" style="--position: 13"><img src="slider-hbo/breakout-03.png" alt="Breakout 3"
+            class="slider-image"></div>
+      </div>
+  </main>
+
+  <!-- Image Popup Modal -->
+  <div class="image-popup" id="imagePopup">
+    <div class="popup-content">
+      <span class="close-popup" id="closePopup">&times;</span>
+      <img src="" alt="" id="popupImage">
+    </div>
+  </div>
+
+  <footer>
+    <div class="text3">© Pobtion 2025</div>
+
+    <div class="text4">
+      <ul>
+        <li>
+          <a href="https://vsco.co/bobtrahan/gallery" target="_blank">VSCO</a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/khanh-le-2b836a23a/" target="_blank">LinkedIn</a>
+        </li>
+        <li>
+          <a href="mailto:pobtion@gmail.com" target="_blank">Mail</a>
+        </li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</body>
+</html>

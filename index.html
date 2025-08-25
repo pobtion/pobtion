@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Doto:wght,ROND@100..900,0..100&display=swap" rel="stylesheet">
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" type="text/css" href="style.css" />
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="logo/logo.png" />
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+  <title>Pobtion</title>
+
+  <style>
+    #toggle {
+      display: none;
+    }
+
+    .content-overlay {
+      display: none;
+    }
+
+    #square-container {
+      display: none;
+    }
+
+    @media (max-width: 1024px) {
+      nav {
+        min-width: 35%;
+        max-width: 50vw;
+        width: 28vw;
+        padding: 0.875rem 1.875rem;
+        top: 2rem;
+      }
+
+      #toggle {
+        display: none;
+      }
+
+      .content-overlay {
+        display: none;
+      }
+
+      #square-container {
+        display: none;
+      }
+    }
+
+    @media (max-width: 1019px) {
+      #toggle {
+        display: none;
+      }
+
+      .content-overlay {
+        display: none;
+      }
+
+      #square-container {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+
+      /* Hide desktop navigation on tablet */
+      nav {
+        display: none !important;
+      }
+
+      /* Mobile navigation elements */
+      #toggle {
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex !important;
+        justify-content: center;
+        align-items: center;
+        padding: 0.8em 1.6em;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        border-radius: 40px;
+        backdrop-filter: blur(20px);
+        box-shadow: 0 0 50px -10px rgba(0, 0, 0, 0.25);
+        cursor: pointer;
+        z-index: 1000000;
+      }
+
+      #square-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        display: none;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        align-content: flex-start;
+        box-sizing: border-box;
+        overflow: hidden;
+        z-index: 999998;
+        pointer-events: none;
+      }
+
+      .square {
+        width: 100px;
+        height: 100px;
+        background: #fd552f;
+        box-sizing: border-box;
+        pointer-events: none;
+      }
+
+      .content-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5em;
+        background: rgba(0, 0, 0, 0.95);
+        color: #fff;
+        z-index: 999999;
+      }
+
+      .content-overlay h1 {
+        color: #fd552f;
+        font-size: 3vw;
+        width: 70vw;
+      }
+
+      .content-overlay .nav-link {
+        display: flex;
+        font-family: "Doto", sans-serif;
+      }
+
+
+      .content-overlay .nav-link span {
+        position: relative;
+        top: 0.3em;
+      }
+
+      .content-overlay .nav-link a {
+        padding: 0 1em;
+        font-size: 2em;
+        font-weight: 300;
+        text-decoration: none;
+        color: #fff;
+        text-transform: uppercase;
+      }
+
+      /* Main heading adjustments */
+      .large-text {
+        font-size: 6rem;
+        letter-spacing: -0.25rem;
+      }
+
+      .small-text {
+        font-size: 0.7rem;
+      }
+
+      .small-text#webdev {
+        text-align: left;
+      }
+
+      .small-text#portfolio {
+        text-align: right;
+      }
+
+      /* Container spacing */
+      .container {
+        margin-top: 4rem;
+        margin-bottom: 2rem;
+      }
+
+      .containerr {
+        margin-top: 4rem;
+      }
+
+      /* Grid layout - single column for better mobile experience */
+      .grid-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        max-width: 90%;
+        margin: 2rem auto;
+        padding: 2rem 1rem;
+      }
+
+      /* Image sizing for single column */
+      section img {
+        max-width: 100%;
+        max-height: 25rem;
+        margin: 0.5rem 0;
+      }
+
+      /* Text and content adjustments */
+      .text {
+        font-size: 2rem;
+        max-width: 90%;
+        padding: 0 1rem;
+        height: auto;
+        min-height: 50vh;
+      }
+
+      #cont {
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      #cont p {
+        padding: 0.75rem 1rem;
+        font-size: 0.875rem;
+        margin: 0.25rem;
+      }
+
+      /* Icon adjustments */
+      #cont i {
+        font-size: 2.5rem;
+        margin: 0.5rem;
+      }
+
+      /* Footer and links */
+      .text4 ul {
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        gap: 20px;
+        margin-bottom: 40px;
+      }
+
+      .text4 a {
+        font-size: 0.875rem;
+      }
+
+      /* Logo and footer scaling for tablet */
+      .coolness {
+        margin-top: 4rem;
+        margin-bottom: 2rem;
+        padding: 1rem;
+      }
+
+      .coolness img#anchor,
+      div#eyes #eye {
+        display: none;
+      }
+
+      #og-logo {
+        display: block;
+        width: 40vw;
+        max-width: 200px;
+        height: auto;
+        object-fit: contain;
+        margin: 0 auto;
+        cursor: pointer;
+        transition: transform 220ms cubic-bezier(.2, .9, .2, 1);
+        will-change: transform;
+      }
+
+      #og-logo:hover {
+        transform: scale(1.08);
+      }
+
+      /* Pressed state for click feedback */
+      #og-logo.logo-pressed {
+        transform: scale(0.98) !important;
+        transition-duration: 120ms;
+      }
+
+      .cursor {
+        display: none;
+      }
+
+      /* Background animation adjustments */
+      .background_box {
+        width: 8.33%;
+        height: 12.5%;
+      }
+
+      /* Project section spacing */
+      #projects {
+        height: auto;
+        padding: 2rem 0;
+      }
+
+      #projects h4 {
+        font-size: 1.25rem;
+      }
+    }
+
+    @media (max-width: 425px) {
+      .cursor {
+        display: none;
+      }
+
+      /* Hide desktop navigation on mobile */
+      nav {
+        display: none !important;
+      }
+
+      /* Mobile navigation elements */
+      #toggle {
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex !important;
+        justify-content: center;
+        align-items: center;
+        padding: 0.8em 1.6em;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        border-radius: 40px;
+        backdrop-filter: blur(20px);
+        box-shadow: 0 0 50px -10px rgba(0, 0, 0, 0.25);
+        cursor: pointer;
+        z-index: 1000000;
+      }
+
+      #square-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        display: none;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        align-content: flex-start;
+        box-sizing: border-box;
+        overflow: hidden;
+        z-index: 999998;
+        pointer-events: none;
+      }
+
+      .content-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 3em;
+        background: rgba(0, 0, 0, 0.95);
+        color: #fff;
+        z-index: 999999;
+      }
+
+      .content-overlay h1 {
+        font-size: 0.8rem;
+        text-align: justify;
+        text-align-last: center;
+        width: 70vw;
+      }
+
+      .grid-container {
+        grid-template-columns: 1fr;
+        /* 1 column on small screens */
+        padding: 20px;
+      }
+
+      .grid-item img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 8px;
+      }
+
+      nav {
+        min-width: 60vw;
+        max-width: 90vw;
+      }
+
+      div#cont {
+        margin: 0.6rem;
+        gap: 0.8rem;
+      }
+
+      div#cont .uji {
+        border: none;
+        font-size: 0.6rem;
+        padding: 0.5rem 0.8rem;
+      }
+
+      .reveal-icon {
+        font-size: 1.1rem !important;
+      }
+
+      .large-text {
+        font-size: 3.5rem !important;
+        font-weight: bold;
+        margin: 0;
+        letter-spacing: -5px;
+      }
+
+      .small-text {
+        font-size: 0.4rem !important;
+      }
+
+      .small-text#webdev {
+        text-align: left;
+      }
+
+      .small-text#portfolio {
+        text-align: right;
+      }
+
+      .text {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 60vh;
+        font-size: 30px !important;
+        font-weight: bold;
+        text-align: center;
+        max-width: 300px;
+        margin: 0 auto;
+        animation: fadeIn 2s ease-in-out;
+      }
+
+      .text4 ul {
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        gap: 20px;
+        margin-bottom: 40px;
+      }
+
+      .content-overlay.nav-header h1 {
+        font-size: 1rem;
+      }
+
+      /* Logo and footer scaling for mobile */
+      .coolness {
+        margin-top: 3rem;
+        margin-bottom: 1rem;
+        padding: 0.8rem;
+      }
+
+      .coolness img#anchor {
+        display: none;
+      }
+
+      .coolness #eyes {
+        display: none;
+      }
+
+      #og-logo {
+        display: block;
+        width: 35vw;
+        max-width: 140px;
+        height: auto;
+        object-fit: contain;
+        margin: 0 auto;
+        cursor: pointer;
+        transition: transform 220ms cubic-bezier(.2, .9, .2, 1);
+        will-change: transform;
+      }
+
+      /* Simple hover: slightly larger while hovered */
+      #og-logo:hover {
+        transform: scale(1.08);
+      }
+
+      /* Pressed state for click feedback */
+      #og-logo.logo-pressed {
+        transform: scale(0.98) !important;
+        transition-duration: 120ms;
+      }
+
+      /* Footer fixes for mobile */
+      footer {
+        margin-top: 3rem;
+      }
+
+      .text3 {
+        font-size: 0.8rem;
+        padding: 0.8rem;
+      }
+
+      .text4 {
+        padding: 1rem;
+      }
+
+      .text4 ul {
+        gap: 1rem;
+        margin-bottom: 1rem;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .text4 a {
+        padding: 0.1rem 0.15rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <section class="section">
+    <div id="background" class="background">
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="transition">
+    <div class="transition-row row-1">
+      <div class="block"></div>
+      <div class="block"></div>
+      <div class="block"></div>
+      <div class="block"></div>
+      <div class="block"></div>
+    </div>
+    <div class="transition-row row-2">
+      <div class="block"></div>
+      <div class="block"></div>
+      <div class="block"></div>
+      <div class="block"></div>
+      <div class="block"></div>
+    </div>
+  </div>
+
+  <!-- toggle -->
+  <div id="toggle">
+    <ion-icon name="menu-sharp"></ion-icon>
+  </div>
+
+  <!-- blocks -->
+  <div id="square-container"></div>
+
+  <!-- menu -->
+  <div class="content-overlay">
+    <div class="nav-header">
+      <h1 style="text-align: justify; text-align-last: center;">“From now on, the stars will shine, for I have been
+        here before. From now on, the flowers will bloom, for I have never left.”</h1>
+    </div>
+    <div class="nav-links">
+      <div class="nav-link">
+        <span>(01)</span>
+        <a href="#">home</a>
+      </div>
+      <div class="nav-link">
+        <span>(02)</span>
+        <a href="about.html">about</a>
+      </div>
+      <div class="nav-link">
+        <span>(03)</span>
+        <a href="contact.html">contact</a>
+      </div>
+    </div>
+  </div>
+
+  <nav>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="./contact.html">Contact</a></li>
+    </ul>
+    <span></span>
+  </nav>
+
+  <div class="cursor" id="cursor"></div>
+
+  <div class="container">
+    <div class="container">
+      <p class="large-text">POB</p>
+      <span class="small-text" id="webdev">MULTIDISCIPLINARY DESIGNER</span>
+    </div>
+    <div class="container">
+      <p class="large-text">TION</p>
+      <span class="small-text" id="portfolio">PORTFOLIO 2025</span>
+    </div>
+  </div>
+
+  <div class="containerr" id="cont">
+    <p class="autoShow uji">3D Artist</p>
+    <p class="autoShow uji">Web-developer</p>
+    <p class="autoShow uji">Designer</p>
+  </div>
+  <div class="text autoShow">
+    An ardent visualizer, a passionate creator, and a dedicated collaborator.
+  </div>
+  <div class="containerr" id="cont">
+    <i class="bx bxl-javascript reveal-icon"></i>
+    <i class="bx bxl-html5 reveal-icon"></i>
+    <i class="bx bxl-css3 reveal-icon"></i>
+    <i class="bx bxl-blender reveal-icon"></i>
+    <i class='bx  bxl-unity reveal-icon'></i>
+    <i class="bx bxl-adobe reveal-icon"></i>
+    <i class="bx bxl-python reveal-icon"></i>
+  </div>
+
+  <div id="projects" class="text autoShow">
+    <h4>MY PROJECTS</h4>
+  </div>
+
+  <section class="grid-container">
+    <div class="grid-item autoShow">
+      <a href="work-elyweb.html" target="_blank">
+        <img src="img/work-elyweb.png" loading="lazy" alt="Elysia" />
+      </a>
+      <p></p>
+    </div>
+    <div class="grid-item autoShow">
+      <a href="work-poemweb.html" target="_blank">
+        <img src="img/work-poemweb.png" loading="lazy" alt="Poem" />
+      </a>
+      <p></p>
+    </div>
+
+    <div class="grid-item autoShow">
+      <a href="work-dms1.html" target="_blank">
+        <img src="img/work-dms1.png" loading="lazy" alt="Untitled #1" />
+      </a>
+
+      <div class="overlay"></div>
+      <p></p>
+    </div>
+    <div class="grid-item autoShow">
+      <a href="work-sac.html" target="_blank">
+        <img src="img/work-sac.png" loading="lazy" alt="Sac" />
+      </a>
+
+      <div class="overlay"></div>
+      <p></p>
+    </div>
+
+    <div class="grid-item autoShow">
+      <a href="work-hbo.html" target="_blank">
+        <img src="img/work-hbo.png" loading="lazy" alt="H.B.O" />
+      </a>
+      <p></p>
+    </div>
+
+    <div class="grid-item autoShow">
+      <a href="work-dau.html" target="_blank">
+        <img src="img/work-dau.png" loading="lazy" alt="Dau" />
+      </a>
+
+      <div class="overlay"></div>
+      <p></p>
+    </div>
+
+    <div class="grid-item autoShow">
+      <a href="work-rois.html" target="_blank">
+        <img src="img/work-rois.png" loading="lazy" alt="Rois' Pilgrimage" />
+      </a>
+      <p></p>
+    </div>
+    <div class="grid-item autoShow">
+      <a href="work-anime.html" target="_blank">
+        <img src="img/work-anime.png" loading="lazy" alt="image 2" />
+      </a>
+      <p></p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="coolness">
+      <main>
+        <img src="logo/logo.png" id="og-logo">
+        <img src="logo/main.png" id="anchor">
+        <div id="eyes">
+          <img src="logo/eye.png" id="eye" style="left: -48px; bottom: -97px;">
+        </div>
+      </main>
+    </div>
+    <div class="text3">© Pobtion 2025</div>
+
+    <div class="text4">
+      <ul>
+        <li>
+          <a href="https://vsco.co/bobtrahan/gallery" target="_blank">VSCO</a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/khanh-le-2b836a23a/" target="_blank">LinkedIn</a>
+        </li>
+        <li>
+          <a href="mailto:pobtion@gmail.com" target="_blank">Mail</a>
+        </li>
+      </ul>
+    </div>
+  </footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+  <script src="script.js"></script>
+</body>
+<script>
+  window.addEventListener("DOMContentLoaded", () => {
+    const menu = document.querySelector(".content-overlay");
+    gsap.set(menu, { opacity: 0, visibility: "hidden" });
+    const squareContainer = document.getElementById("square-container");
+    const squareSize = 100;
+
+    const screenWidth = window.innerWidth;
+    const screenHeight = window.innerHeight;
+    // Calculate how many columns and rows of squares are needed to fill the screen.
+    // Math.ceil rounds up to the nearest whole number to ensure the entire screen is covered.
+    const numCols = Math.ceil(screenWidth / squareSize);
+    const numRows = Math.ceil(screenHeight / squareSize);
+
+    // Calculate the total number of squares needed to fill the grid.
+    const numSquares = numCols * numRows;
+
+    // Set the width and height of the container to perfectly fit the grid of squares.
+    squareContainer.style.width = `${numCols * squareSize}px`;
+    squareContainer.style.height = `${numRows * squareSize}px`;
+
+    // empty array to store all the square elements about to create.
+    let squares = [];
+
+    // create the individual square elements.
+    function createSquare() {
+      // Clear existing squares first
+      squareContainer.innerHTML = "";
+      squares = [];
+
+      // Loop to create the total number of squares needed.
+      for (let i = 0; i < numSquares; i++) {
+        const square = document.createElement("div");
+        square.classList.add("square");
+        squareContainer.appendChild(square);
+        squares.push(square);
+      }
+    }
+
+    function animateSquares() {
+      // Show the square container
+      squareContainer.style.display = "flex";
+
+      gsap.fromTo(squares,
+        {
+          opacity: 0,
+        },
+        {
+          opacity: 1,
+          delay: 0.5,
+          duration: 0.0005,
+          // applies the animation to each square one by one with a small delay.
+          stagger: {
+            each: 0.004,
+            from: "random",
+          },
+        });
+
+      gsap.to(squares, {
+        opacity: 0,
+        delay: 1.5,
+        duration: 0.0005,
+        stagger: {
+          each: 0.004,
+          from: "random",
+        },
+        onComplete: () => {
+          squareContainer.style.display = "none";
+        }
+      });
+    }
+
+    // keep track of whether the menu overlay is currently visible or not
+    // start as 'false' because the menu is hidden initially
+    let overlayVisible = false;
+
+    document.getElementById("toggle").addEventListener("click", () => {
+      console.log("Toggle clicked, overlayVisible:", overlayVisible);
+
+      createSquare();
+      animateSquares();
+
+      if (overlayVisible) {
+        gsap.to(menu, {
+          opacity: 0,
+          visibility: "hidden",
+          delay: 0.5,
+          duration: 0.3,
+        });
+        gsap.to(menu, {
+          display: "none",
+          delay: 1.0,
+        });
+      } else {
+        gsap.set(menu, { display: "flex" });
+        gsap.to(menu, {
+          opacity: 1,
+          visibility: "visible",
+          delay: 1.8,
+          duration: 0.3,
+        });
+      }
+
+      gsap.to(menu, {
+        // If the menu is being closed, send it to the back immediately
+        // If it's being opened, bring it to the front after the transition is complete
+        zIndex: overlayVisible ? -1 : 999999,
+        delay: overlayVisible ? 0 : 1.8, // Bring to front just before showing
+      });
+
+      // Flip the value of the flag. If it was true, it becomes false, and vice-versa.
+      // keep track of the menu's state for the next click.
+      overlayVisible = !overlayVisible;
+    });
+
+  });
+
+
+  const eyes = document.querySelectorAll('#eye');
+  const anchor = document.getElementById('anchor');
+
+  const eyeBasePositions = new Map();
+
+  eyes.forEach(eye => {
+    const computedStyle = window.getComputedStyle(eye);
+    const baseLeft = parseFloat(eye.style.left) || 0;
+    const baseBottom = parseFloat(eye.style.bottom) || 0;
+    eyeBasePositions.set(eye, { left: baseLeft, bottom: baseBottom });
+  });
+
+  document.addEventListener('mousemove', (e) => {
+
+    // recompute anchor center each move (handles layout changes)
+    const rekt = anchor.getBoundingClientRect();
+    const anchorX = rekt.left + rekt.width / 2;
+    const anchorY = rekt.top + rekt.height / 2;
+
+    const mouseX = e.clientX;
+    const mouseY = e.clientY;
+
+    const angleDeg = angle(mouseX, mouseY, anchorX, anchorY);
+
+    // compute a small translation so the eye shifts toward the cursor
+    const dx = mouseX - anchorX;
+    const dy = mouseY - anchorY;
+    const dist = Math.hypot(dx, dy);
+    const maxMove = 8; // px - maximum translation distance (reduced for more subtle effect)
+    const offsetX = dist ? (dx / dist) * Math.min(maxMove, dist / 10) : 0;
+    const offsetY = dist ? (dy / dist) * Math.min(maxMove, dist / 10) : 0;
+
+    eyes.forEach(eye => {
+      const basePos = eyeBasePositions.get(eye);
+      if (basePos) {
+        // Calculate new position relative to the base position
+        const newLeft = basePos.left + offsetX;
+        const newBottom = basePos.bottom - offsetY; // Note: bottom coordinates are inverted
+
+        // Apply the new position and rotation
+        eye.style.left = `${newLeft}px`;
+        eye.style.bottom = `${newBottom}px`;
+        eye.style.transform = `rotate(${90 + angleDeg}deg)`;
+      }
+    });
+  })
+
+  function angle(cx, cy, ex, ey) {
+    const dy = ey - cy;
+    const dx = ex - cx;
+    const rad = Math.atan2(dy, dx); // range (-PI, PI)
+    const deg = rad * 180 / Math.PI; // rads to degs, range [-180, 180]
+
+    return deg;
+  }
+</script>
+
+</html>

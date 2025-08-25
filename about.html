@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About</title>
+    <link rel="stylesheet" type="text/css" href="style.css" />
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="logo/logo.png" />
+
+    <!-- font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Doto:wght,ROND@100..900,0..100&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+
+<body>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100vh;
+            overflow-x: hidden;
+            overflow-y: hidden;
+            background: #000;
+        }
+
+        .header {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 99999;
+        }
+
+        .header h1 {
+            font-family: "Doto", sans-serif;
+            font-size: 2rem;
+            font-weight: 500;
+            letter-spacing: -0.05em;
+            line-height: 175%;
+            color: #fff;
+            text-align: center;
+            margin: 0;
+        }
+
+        /* divs to be added later using javascript */
+        .item {
+            position: absolute;
+            padding: 0.5em 0.5em 2em 0.5em;
+            width: 9rem;
+            height: 11rem;
+            overflow: hidden;
+            background: #fff;
+            z-index: 99999;
+        }
+
+        .item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 99999;
+        }
+
+        .header p {
+            text-align: center;
+            margin: 1.3rem 0;
+            font-size: 1rem;
+            width: 60vw;
+        }
+
+        @media (max-width: 1024px) and (min-width: 769px) {
+            nav {
+                min-width: 35%;
+                max-width: 50vw;
+                width: 28vw;
+                padding: 0.875rem 1.875rem;
+                top: 2rem;
+            }
+
+            .header {
+                padding: 0 2rem;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .header p {
+                width: 70vw;
+                font-size: 0.95rem;
+                line-height: 1.6;
+                text-align: justify;
+                text-align-last: center;
+            }
+
+            /* Adjust Matter.js items for tablet - proportionally smaller */
+            .item {
+                width: 6.875rem;
+                /* 110px */
+                height: 9.0625rem;
+                /* 145px */
+                padding: 0.35em 0.35em 1.6em 0.35em;
+            }
+
+            .background_box {
+                width: 8%;
+                height: 12%;
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            html,
+            body {
+                overflow-y: hidden;
+            }
+
+            /* Nav adjustments */
+            nav {
+                min-width: 10rem;
+                max-width: 15rem;
+                padding: 0.75rem 1.5rem;
+                top: 1.5rem;
+                width: 15rem;
+            }
+
+            nav ul {
+                gap: 1.5rem;
+            }
+
+            nav ul a {
+                font-size: 0.875rem;
+            }
+
+            nav span {
+                width: 4rem;
+            }
+
+            /* Header content adjustments */
+            .header {
+                padding: 0 1.5rem;
+                top: 50%;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+                letter-spacing: -0.03em;
+                margin-bottom: 4vh;
+            }
+
+            .header p {
+                width: 85vw;
+                font-size: 0.9rem;
+                margin: 1rem 0;
+                line-height: 1.7;
+                text-align: justify;
+                text-align-last: center;
+            }
+
+            /* Adjust Matter.js items for mobile - proportionally smaller */
+            .item {
+                width: 5.3125rem;
+                /* 85px */
+                height: 7.1875rem;
+                /* 115px */
+                padding: 0.28em 0.28em 1.4em 0.28em;
+            }
+
+
+            .background_box {
+                width: 10%;
+                height: 15%;
+                border: 0.125rem solid rgba(28, 28, 28, 0.1);
+            }
+
+
+            .background_box-bg {
+                cursor: pointer;
+                transition: background 0.3s ease;
+            }
+
+            /* Hide desktop nav on tablet */
+            nav {
+                display: none !important;
+            }
+
+            /* Mobile nav elements */
+            #toggle {
+                position: fixed;
+                top: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                display: flex !important;
+                justify-content: center;
+                align-items: center;
+                padding: 0.8em 1.6em;
+                border: 1px solid rgba(255, 255, 255, 0.5);
+                border-radius: 40px;
+                backdrop-filter: blur(20px);
+                box-shadow: 0 0 50px -10px rgba(0, 0, 0, 0.25);
+                cursor: pointer;
+                z-index: 1000000;
+            }
+
+            #square-container {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100vw;
+                height: 100vh;
+                display: none;
+                flex-wrap: wrap;
+                justify-content: flex-start;
+                align-content: flex-start;
+                box-sizing: border-box;
+                overflow: hidden;
+                z-index: 999998;
+                pointer-events: none;
+            }
+
+            .square {
+                width: 100px;
+                height: 100px;
+                background: #fd552f;
+                box-sizing: border-box;
+                pointer-events: none;
+            }
+
+            .content-overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100vw;
+                height: 100vh;
+                display: none;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 5em;
+                background: rgba(0, 0, 0, 0.95);
+                color: #fff;
+                z-index: 999999999;
+            }
+
+            .content-overlay h1 {
+                color: #fd552f;
+                font-size: 3vw;
+                width: 70vw;
+            }
+
+            .content-overlay .nav-link {
+                display: flex;
+                font-family: "Doto", sans-serif;
+            }
+
+
+            .content-overlay .nav-link span {
+                position: relative;
+                top: 0.3em;
+            }
+
+            .content-overlay .nav-link a {
+                padding: 0 1em;
+                font-size: 2em;
+                font-weight: 300;
+                text-decoration: none;
+                color: #fff;
+                text-transform: uppercase;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            html,
+            body {
+                overflow-x: hidden !important;
+                max-width: 100vw;
+            }
+
+            /* Constrain p5.js canvas */
+            canvas {
+                max-width: 100vw !important;
+                max-height: 100vh !important;
+                width: 100vw !important;
+                height: 100vh !important;
+                object-fit: cover;
+                position: fixed;
+                top: 0;
+                left: 0;
+            }
+
+            nav {
+                width: 50vw;
+                min-width: 12rem;
+                padding: 0.625rem 1.25rem;
+                top: 1rem;
+            }
+
+            nav ul {
+                gap: 1.2rem;
+            }
+
+            nav ul a {
+                font-size: 0.8rem;
+            }
+
+            .header {
+                padding: 0 1rem;
+                top: 50%;
+                max-width: 95vw;
+            }
+
+            .header h1 {
+                font-size: 1.4rem;
+            }
+
+            .header p {
+                width: 70vw;
+                max-width: 90vw;
+                font-size: 0.7rem;
+                margin: 0.8rem 0;
+                line-height: 1.8;
+                text-align: justify;
+                text-align-last: center;
+            }
+
+            /* Smallest Matter.js items for extra small screens - proportionally smallest */
+            .item {
+                width: 4.375rem;
+                /* 70px */
+                height: 5.9375rem;
+                /* 95px */
+                padding: 0.22em 0.22em 1.1em 0.22em;
+            }
+
+            /* Larger touch targets for very small screens */
+            .background_box {
+                width: 12%;
+                height: 18%;
+            }
+
+            /* Ensure section doesn't exceed viewport */
+            .section {
+                max-width: 100vw;
+                overflow: hidden;
+            }
+
+            .background {
+                max-width: 100vw;
+                width: 100vw;
+            }
+        }
+
+        /* TOUCH-SPECIFIC STYLES */
+        @media (hover: none) and (pointer: coarse) {
+            .background_box-bg {
+                cursor: pointer;
+                transition: all 0.2s ease;
+            }
+
+            .background_box-bg:active {
+                background: rgba(218, 106, 0, 0.6) !important;
+                transform: scale(1.1);
+            }
+
+            .item {
+                cursor: pointer;
+                transition: transform 0.2s ease;
+            }
+
+            .item:active {
+                transform: scale(0.95) !important;
+            }
+
+            .header {
+                -webkit-user-select: none;
+                -moz-user-select: none;
+                -ms-user-select: none;
+                user-select: none;
+            }
+        }
+
+        /* PERFORMANCE OPTIMIZATIONS FOR MOBILE */
+        @media (max-width: 768px) {
+            * {
+                -webkit-tap-highlight-color: transparent;
+            }
+
+            .item {
+                will-change: transform;
+                backface-visibility: hidden;
+                -webkit-backface-visibility: hidden;
+            }
+
+            .background_box-bg {
+                will-change: background, transform;
+            }
+        }
+
+        /* LANDSCAPE MOBILE STYLES */
+        @media (max-width: 768px) and (orientation: landscape) {
+            .header {
+                top: 50%;
+                padding: 0 2rem;
+            }
+
+            .header p {
+                width: 75vw;
+                font-size: 0.85rem;
+                line-height: 1.6;
+            }
+
+            nav {
+                top: 1rem;
+                width: 60vw;
+            }
+
+            .item {
+                width: 5.3125rem;
+                height: 7.1875rem;
+            }
+        }
+    </style>
+
+    <section class="section">
+        <div id="background" class="background">
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+            <div class="background_box">
+                <div class="background_box-bg"></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="transition">
+        <div class="transition-row row-1">
+            <div class="block"></div>
+            <div class="block"></div>
+            <div class="block"></div>
+            <div class="block"></div>
+            <div class="block"></div>
+        </div>
+        <div class="transition-row row-2">
+            <div class="block"></div>
+            <div class="block"></div>
+            <div class="block"></div>
+            <div class="block"></div>
+            <div class="block"></div>
+        </div>
+    </div>
+
+    <!-- toggle -->
+    <div id="toggle">
+        <ion-icon name="menu-sharp"></ion-icon>
+    </div>
+
+    <!-- blocks -->
+    <div id="square-container"></div>
+
+    <!-- menu -->
+    <div class="content-overlay">
+        <div class="nav-header">
+            <h1 style="text-align: justify; text-align-last: center;">“From now on, the stars will shine, for I have
+                been
+                here before. From now on, the flowers will bloom, for I have never left.”</h1>
+        </div>
+        <div class="nav-links">
+            <div class="nav-link">
+                <span>(01)</span>
+                <a href="index.html">home</a>
+            </div>
+            <div class="nav-link">
+                <span>(02)</span>
+                <a href="#">about</a>
+            </div>
+            <div class="nav-link">
+                <span>(03)</span>
+                <a href="contact.html">contact</a>
+            </div>
+        </div>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="./contact.html">Contact</a></li>
+        </ul>
+        <span></span>
+    </nav>
+
+    <div class="header">
+        <h1>‧₊˚♪ 𝄞₊˚⊹</h1>
+        <p>Khanh Le here — also go by <span style="color: pink;">“pobtion”</span>. Infatuated with a girl long gone, I
+            channel my passion into 2D & 3D design, motion graphics, machine learning, and RVC (Retrieval-based Voice
+            Conversion) research — basically, anything that helps me visualize her back to life. You could call me a
+            <span style="font-style: italic; color: yellow;">visualizer</span>. <br>(even though I have aphantasia, lol)
+        </p>
+        <p>As an ardent Buddhist, I often weave subtle Buddhist teachings into my works — sometimes as hidden easter
+            eggs for those with the affinity to notice.</p>
+        <p>Friends, customers, guests — whoever you are — let’s connect! <br>ദ്ദി ˉ͈̀꒳ˉ͈́ )✧</p>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/2.0.4/p5.min.js"
+        integrity="sha512-rOTpdy9fXlcLeLxPj5H4pof51FAx2lVK8Soexk8yTek9wrenwm56MKT2VddH8GCDd4a2js2i4GwezlUkbGdVQg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.20.0/matter.min.js"
+        integrity="sha512-6+7rTBmR6pRFe9fa0vCFjFaHZj/XYa7774bEBzRtxgdpIJOS++R3cKd6Prg/eJmxtsJotd8KAg4g57uuVQsZKA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+
+    <script>
+        const Engine = Matter.Engine;
+        const World = Matter.World;
+        const Bodies = Matter.Bodies;
+        const Body = Matter.Body;
+
+        let engine;
+        let items = [];
+        let lastMouseX = -1;
+        let lastMouseY = -1;
+
+        // p5 setup: create canvas but prevent it from intercepting pointer events
+        let p5canvas;
+        let isMobile = window.innerWidth <= 768;
+        let isTablet = window.innerWidth <= 1024 && window.innerWidth > 768;
+
+        function setup() {
+            // Ensure canvas doesn't exceed viewport on small screens
+            let canvasWidth = window.innerWidth;
+            let canvasHeight = window.innerHeight;
+
+            // For very small screens, constrain canvas size to prevent overflow
+            if (window.innerWidth <= 480) {
+                canvasWidth = Math.min(window.innerWidth, document.documentElement.clientWidth);
+                canvasHeight = Math.min(window.innerHeight, document.documentElement.clientHeight);
+            }
+
+            p5canvas = createCanvas(canvasWidth, canvasHeight);
+
+            // Make the canvas ignore mouse/touch events so page elements remain interactive
+            if (p5canvas && p5canvas.elt) {
+                p5canvas.elt.style.pointerEvents = 'none';
+                // ensure canvas doesn't sit above nav or other UI
+                p5canvas.elt.style.zIndex = '0';
+                // Prevent canvas overflow on small screens
+                p5canvas.elt.style.maxWidth = '100vw';
+                p5canvas.elt.style.maxHeight = '100vh';
+                p5canvas.elt.style.objectFit = 'cover';
+            }
+
+            engine = Engine.create();
+            engine.world.gravity.y = 0;
+
+            addBoundaries();
+
+            // Always show all 10 images regardless of screen size
+            let itemCount = 10;
+            for (let i = 0; i < itemCount; i++) {
+                let x = random(100, width - 100);
+                let y = random(100, height - 100);
+                items.push(new Item(x, y, `assets/img${i + 1}.jpg`));
+            }
+        }
+
+        // Handle window resize
+        function windowResized() {
+            // Ensure canvas doesn't exceed viewport on small screens
+            let canvasWidth = window.innerWidth;
+            let canvasHeight = window.innerHeight;
+
+            // For very small screens, constrain canvas size to prevent overflow
+            if (window.innerWidth <= 480) {
+                canvasWidth = Math.min(window.innerWidth, document.documentElement.clientWidth);
+                canvasHeight = Math.min(window.innerHeight, document.documentElement.clientHeight);
+            }
+
+            resizeCanvas(canvasWidth, canvasHeight);
+
+            // Update mobile/tablet flags
+            isMobile = window.innerWidth <= 768;
+            isTablet = window.innerWidth <= 1024 && window.innerWidth > 768;
+
+            // Apply canvas constraints for small screens
+            if (p5canvas && p5canvas.elt && window.innerWidth <= 480) {
+                p5canvas.elt.style.maxWidth = '100vw';
+                p5canvas.elt.style.maxHeight = '100vh';
+                p5canvas.elt.style.objectFit = 'cover';
+            }
+
+            // Clear existing boundaries and items
+            engine.world.bodies = [];
+            items.forEach(item => {
+                if (item.div && item.div.parentNode) {
+                    item.div.parentNode.removeChild(item.div);
+                }
+            });
+            items = [];
+
+            // Recreate boundaries and items
+            addBoundaries();
+            let itemCount = 10; // Always show all 10 images
+            for (let i = 0; i < itemCount; i++) {
+                let x = random(100, width - 100);
+                let y = random(100, height - 100);
+                items.push(new Item(x, y, `assets/img${i + 1}.jpg`));
+            }
+        }
+
+        function addBoundaries() {
+            const thickness = 50;
+            World.add(engine.world, [
+                Bodies.rectangle(
+                    width / 2,
+                    -thickness / 2,
+                    width,
+                    thickness,
+                    {
+                        isStatic: true,
+                    }),
+                Bodies.rectangle(
+                    width / 2,
+                    height + thickness / 2,
+                    width,
+                    thickness,
+                    {
+                        isStatic: true,
+                    }),
+                Bodies.rectangle(
+                    -thickness / 2,
+                    height / 2,
+                    thickness,
+                    height,
+                    {
+                        isStatic: true,
+                    }),
+                Bodies.rectangle(
+                    width + thickness / 2,
+                    height / 2,
+                    thickness,
+                    height,
+                    {
+                        isStatic: true,
+                    }),
+            ]);
+        };
+
+        function draw() {
+            background("black");
+            Engine.update(engine);
+            items.forEach((item) => item.update());
+
+        };
+
+        class Item {
+            constructor(x, y, imagePath) {
+                let options = {
+                    frictionAir: 0.075,
+                    restitution: 0.25,
+                    density: 0.002,
+                    angle: Math.random() * Math.PI * 2,
+                };
+
+                // Responsive item dimensions - proportionally scaled for all screen sizes
+                let itemWidth, itemHeight;
+
+                if (window.innerWidth <= 480) {
+                    // Extra small mobile - smallest size
+                    itemWidth = 70;
+                    itemHeight = 95;
+                } else if (window.innerWidth <= 768) {
+                    // Mobile - small size
+                    itemWidth = 85;
+                    itemHeight = 115;
+                } else if (window.innerWidth <= 1024) {
+                    // Tablet - medium size
+                    itemWidth = 110;
+                    itemHeight = 145;
+                } else {
+                    // Desktop - full size
+                    itemWidth = 100;
+                    itemHeight = 200;
+                }
+
+                this.body = Bodies.rectangle(x, y, itemWidth, itemHeight, options);
+                World.add(engine.world, this.body);
+
+                this.div = document.createElement("div");
+                this.div.className = "item";
+                this.div.style.left = `${this.body.position.x - itemWidth / 2}px`;
+                this.div.style.top = `${this.body.position.y - itemHeight / 2}px`;
+
+                // Add touch event listeners for mobile/tablet
+                if (isMobile || isTablet) {
+                    this.div.style.cursor = 'pointer';
+                    this.div.addEventListener('touchstart', (e) => {
+                        e.preventDefault();
+                        this.applyTouchForce();
+                    });
+                    this.div.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        this.applyTouchForce();
+                    });
+                }
+
+                const img = document.createElement("img");
+                img.src = imagePath;
+                img.style.pointerEvents = 'none'; // Prevent image drag
+                this.div.appendChild(img);
+                document.body.appendChild(this.div);
+
+                // Store dimensions for updates
+                this.width = itemWidth;
+                this.height = itemHeight;
+            }
+
+            applyTouchForce() {
+                let forceMagnitude = isMobile ? 8 : 6;
+                Body.applyForce(this.body, {
+                    x: this.body.position.x,
+                    y: this.body.position.y,
+                }, {
+                    x: random(-forceMagnitude, forceMagnitude),
+                    y: random(-forceMagnitude, forceMagnitude),
+                });
+            }
+
+            update() {
+                this.div.style.left = `${this.body.position.x - this.width / 2}px`;
+                this.div.style.top = `${this.body.position.y - this.height / 2}px`;
+                this.div.style.transform = `rotate(${this.body.angle}rad)`;
+            }
+        };
+
+        function mouseMoved() {
+            // Only apply mouse interactions on desktop
+            if (!isMobile && !isTablet) {
+                if (dist(mouseX, mouseY, lastMouseX, lastMouseY) > 10) {
+                    lastMouseX = mouseX;
+                    lastMouseY = mouseY;
+
+                    items.forEach((item) => {
+                        if (dist(mouseX, mouseY, item.body.position.x, item.body.position.y) < 150) {
+                            let forceMagnitude = 3;
+                            Body.applyForce(item.body, {
+                                x: item.body.position.x,
+                                y: item.body.position.y,
+                            }, {
+                                x: random(-forceMagnitude, forceMagnitude),
+                                y: random(-forceMagnitude, forceMagnitude),
+                            })
+                        }
+                    })
+                }
+            }
+        }
+
+        // Add touch support for background boxes on mobile/tablet
+        function addTouchSupportToBackground() {
+            if (isMobile || isTablet) {
+                document.querySelectorAll('.background_box-bg').forEach(box => {
+                    // Add touch event for mobile interaction
+                    box.addEventListener('touchstart', (e) => {
+                        e.preventDefault();
+                        highlightBoxMobile(box);
+                        triggerNearbyItems(e.touches[0].clientX, e.touches[0].clientY);
+                    });
+
+                    box.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        highlightBoxMobile(box);
+                        triggerNearbyItems(e.clientX, e.clientY);
+                    });
+                });
+            }
+        }
+
+        function highlightBoxMobile(element) {
+            element.style.background = 'rgba(218, 106, 0, 0.8)';
+            element.style.transform = 'scale(1.2)';
+            element.style.transition = 'all 0.3s ease';
+
+            setTimeout(() => {
+                element.style.background = 'rgba(70, 70, 70, 0)';
+                element.style.transform = 'scale(1)';
+            }, 500);
+        }
+
+        function triggerNearbyItems(x, y) {
+            items.forEach((item) => {
+                let distance = dist(x, y, item.body.position.x, item.body.position.y);
+                if (distance < 200) {
+                    let forceMagnitude = isMobile ? 8 : 6;
+                    Body.applyForce(item.body, {
+                        x: item.body.position.x,
+                        y: item.body.position.y,
+                    }, {
+                        x: random(-forceMagnitude, forceMagnitude),
+                        y: random(-forceMagnitude, forceMagnitude),
+                    });
+                }
+            });
+        }
+
+        // Initialize touch support after setup
+        setTimeout(() => {
+            addTouchSupportToBackground();
+        }, 1000);
+
+        // Mobile menu
+        window.addEventListener("DOMContentLoaded", () => {
+
+            const menu = document.querySelector(".content-overlay");
+            gsap.set(menu, { opacity: 0, visibility: "hidden" });
+
+            const squareContainer = document.getElementById("square-container");
+            const squareSize = 100;
+            const screenWidth = window.innerWidth;
+            const screenHeight = window.innerHeight;
+            const numCols = Math.ceil(screenWidth / squareSize);
+            const numRows = Math.ceil(screenHeight / squareSize);
+            const numSquares = numCols * numRows;
+
+            squareContainer.style.width = `${numCols * squareSize}px`;
+            squareContainer.style.height = `${numRows * squareSize}px`;
+
+            let squares = [];
+
+            function createSquare() {
+                squareContainer.innerHTML = "";
+                squares = [];
+                for (let i = 0; i < numSquares; i++) {
+                    const square = document.createElement("div");
+                    square.classList.add("square");
+                    squareContainer.appendChild(square);
+                    squares.push(square);
+                }
+            }
+
+            function animateSquares() {
+                squareContainer.style.display = "flex";
+                gsap.fromTo(squares,
+                    {
+                        opacity: 0,
+                    },
+                    {
+                        opacity: 1,
+                        delay: 0.5,
+                        duration: 0.0005,
+                        stagger: {
+                            each: 0.004,
+                            from: "random",
+                        },
+                    });
+
+                gsap.to(squares, {
+                    opacity: 0,
+                    delay: 1.5,
+                    duration: 0.0005,
+                    stagger: {
+                        each: 0.004,
+                        from: "random",
+                    },
+                    onComplete: () => {
+                        squareContainer.style.display = "none";
+                    }
+                });
+            }
+
+            let overlayVisible = false;
+
+            document.getElementById("toggle").addEventListener("click", () => {
+                console.log("Toggle clicked, overlayVisible:", overlayVisible);
+
+                createSquare();
+                animateSquares();
+
+                if (overlayVisible) {
+                    gsap.to(menu, {
+                        opacity: 0,
+                        visibility: "hidden",
+                        delay: 0.5,
+                        duration: 0.3,
+                    });
+                    gsap.to(menu, {
+                        display: "none",
+                        delay: 1.0,
+                    });
+                } else {
+                    gsap.set(menu, { display: "flex" });
+                    gsap.to(menu, {
+                        opacity: 1,
+                        visibility: "visible",
+                        delay: 1.8,
+                        duration: 0.3,
+                    });
+                }
+
+                gsap.to(menu, {
+                    zIndex: overlayVisible ? -1 : 999999,
+                    delay: overlayVisible ? 0 : 1.8,
+                });
+
+                overlayVisible = !overlayVisible;
+            });
+
+        });
+    </script>
+    <script src="script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</body>
+
+</html>

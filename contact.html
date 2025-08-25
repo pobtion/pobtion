@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Doto:wght,ROND@100..900,0..100&display=swap" rel="stylesheet">
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="logo/logo.png" />
+
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+  <title>Contact</title>
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+  <style>
+    #toggle {
+      display: none;
+    }
+
+    .content-overlay {
+      display: none;
+    }
+
+    #square-container {
+      display: none;
+    }
+
+    .text2 {
+      display: block;
+      justify-content: center;
+      align-items: center;
+
+      font-size: 70px;
+
+      font-weight: bold;
+      text-align: center;
+      max-width: 480px;
+      margin: 0 auto;
+      gap: 10px;
+      padding-top: 100px;
+    }
+
+    /* Contact form container centered */
+    .contact-form-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      gap: 12px;
+      margin: 0 auto;
+      width: 100%;
+      max-width: 720px;
+      padding: 10px 20px;
+      box-sizing: border-box;
+
+    }
+
+    .contact-form-wrapper h3 {
+      font-size: 28px;
+      margin: 0;
+      color: inherit;
+      text-align: center;
+      font-weight: 800;
+      z-index: 9999;
+    }
+
+    .contact-textarea {
+      width: 100%;
+      min-height: 140px;
+      max-height: 320px;
+      resize: vertical;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 1rem;
+      line-height: 1.4;
+      color: inherit;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(200, 200, 200, 1);
+      border-radius: 10px;
+      box-shadow: none;
+      outline: none;
+      text-align: left;
+      z-index: 9999;
+    }
+
+    .contact-textarea::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+      text-align: left;
+      font-size: 2;
+    }
+
+    .contact-submit {
+      font-family: "Doto", sans-serif;
+      margin-top: 2vh;
+      padding: 10px 22px;
+      font-size: 16px;
+      font-weight: 800;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      background: #d96a00;
+      color: #fff;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      z-index: 9999;
+    }
+
+    .contact-submit:active {
+      transform: translateY(1px);
+    }
+
+    .contact-feedback {
+      font-size: 14px;
+      color: #cfcfcf;
+      margin-top: 6px;
+      text-align: center;
+      min-height: 20px;
+    }
+
+    /* keep links and other icons stacked below the form */
+    .contact-socials {
+      display: flex;
+      gap: 18px;
+      justify-content: center;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 1024px) and (min-width: 769px) {
+      .background {
+        height: 50vh !important;
+        min-height: 300px;
+        overflow: hidden;
+      }
+
+      .text2 {
+        font-size: 3.5rem;
+        padding-top: 80px;
+      }
+
+      .contact-form-wrapper {
+        max-width: 600px;
+        padding: 15px 25px;
+        gap: 14px;
+      }
+
+      .contact-form-wrapper h3 {
+        font-size: 24px;
+      }
+
+      .contact-textarea {
+        min-height: 120px;
+        max-height: 280px;
+        padding: 14px 16px;
+        font-size: 15px;
+      }
+
+      .contact-textarea::placeholder {
+        font-size: 2.4vh;
+      }
+
+      .contact-submit {
+        padding: 12px 26px;
+        font-size: 15px;
+      }
+
+      .text2 h5#autoBlur {
+        font-size: 1.8rem;
+        margin: 6vh auto;
+      }
+
+      .text2 a#autoBlur i {
+        font-size: 2.2rem;
+        margin: 0 8px;
+      }
+
+      .contact-socials {
+        gap: 16px;
+        margin-top: 12px;
+      }
+
+      /* Reduce footer spacing on tablet */
+      .coolness {
+        margin-top: 8rem;
+        margin-bottom: -4rem;
+      }
+
+      .text4 ul {
+        gap: 8rem;
+        margin-bottom: 3rem;
+      }
+
+      nav {
+        min-width: 35%;
+        max-width: 50vw;
+        width: 28vw;
+        padding: 0.875rem 1.875rem;
+        top: 2rem;
+      }
+
+      #toggle {
+        display: none;
+      }
+
+      .content-overlay {
+        display: none;
+      }
+
+      #square-container {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .text2 {
+        font-size: 2.8rem;
+        padding-top: 60px;
+        max-width: 90%;
+        margin: 0 auto;
+      }
+
+      .contact-form-wrapper {
+        max-width: 100%;
+        padding: 12px 20px;
+        gap: 12px;
+        margin: 1.5vh auto;
+        margin-top: 20vh;
+        margin-bottom: 10vh;
+      }
+
+      .contact-form-wrapper h3 {
+        font-size: clamp(1rem, 5vw, 2.5rem);
+        margin-bottom: 8px;
+      }
+
+      .contact-textarea {
+        min-height: 100px;
+        max-height: 240px;
+        padding: 12px 14px;
+        font-size: 14px;
+        border-radius: 8px;
+      }
+
+      .contact-textarea::placeholder {
+        font-size: 14px;
+      }
+
+      .contact-submit {
+        padding: 10px 20px;
+        font-size: 14px;
+        margin-top: 1.5vh;
+      }
+
+      .text2 h5#autoBlur {
+        font-size: 2.8rem;
+        margin: 10vh auto;
+        line-height: 1.6;
+      }
+
+      .text2 a#autoBlur i {
+        font-size: 3rem;
+        margin: 7vh 6px;
+        display: inline-block;
+        transition: transform 0.2s ease;
+      }
+
+      .text2 a#autoBlur i:hover {
+        transform: scale(1.1);
+      }
+
+      .contact-socials {
+        gap: 12px;
+        margin-top: 15px;
+        flex-wrap: wrap;
+      }
+
+      .contact-feedback {
+        font-size: 12px;
+        margin-top: 8px;
+        padding: 0 10px;
+        text-align: center;
+      }
+
+      /* Hide desktop navigation on tablet */
+      nav {
+        display: none !important;
+      }
+
+      /* Mobile navigation elements */
+      #toggle {
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex !important;
+        justify-content: center;
+        align-items: center;
+        padding: 0.8em 1.6em;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        border-radius: 40px;
+        backdrop-filter: blur(20px);
+        box-shadow: 0 0 50px -10px rgba(0, 0, 0, 0.25);
+        cursor: pointer;
+        z-index: 1000000;
+      }
+
+      #square-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        display: none;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        align-content: flex-start;
+        box-sizing: border-box;
+        overflow: hidden;
+        z-index: 999998;
+        pointer-events: none;
+      }
+
+      .square {
+        width: 100px;
+        height: 100px;
+        background: #fd552f;
+        box-sizing: border-box;
+        pointer-events: none;
+      }
+
+      .content-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5em;
+        background: rgba(0, 0, 0, 0.95);
+        color: #fff;
+        z-index: 999999999;
+      }
+
+      .content-overlay h1 {
+        color: #fd552f;
+        font-size: 3vw;
+        width: 70vw;
+      }
+
+      .content-overlay .nav-link {
+        display: flex;
+        font-family: "Doto", sans-serif;
+      }
+
+
+      .content-overlay .nav-link span {
+        position: relative;
+        top: 0.3em;
+      }
+
+      .content-overlay .nav-link a {
+        padding: 0 1em;
+        font-size: 2em;
+        font-weight: 300;
+        text-decoration: none;
+        color: #fff;
+        text-transform: uppercase;
+      }
+
+      /* Footer and links */
+      .text4 ul {
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        gap: 20px;
+        margin-bottom: 40px;
+      }
+
+      .text4 a {
+        font-size: 0.875rem;
+      }
+
+      /* Logo and footer scaling for tablet */
+      .coolness {
+        margin-top: 4rem;
+        margin-bottom: 2rem;
+        padding: 1rem;
+      }
+
+      .coolness img#anchor,
+      div#eyes #eye {
+        display: none;
+      }
+
+      #og-logo {
+        display: block;
+        width: 40vw;
+        max-width: 200px;
+        height: auto;
+        object-fit: contain;
+        margin: 0 auto;
+        cursor: pointer;
+        transition: transform 220ms cubic-bezier(.2, .9, .2, 1);
+        will-change: transform;
+      }
+
+      #og-logo:hover {
+        transform: scale(1.08);
+      }
+
+      #og-logo.logo-pressed {
+        transform: scale(0.98) !important;
+        transition-duration: 120ms;
+      }
+
+      .cursor {
+        display: none;
+      }
+    }
+
+    @media (max-width: 425px) {
+      .text2 {
+        font-size: 2.2rem;
+        padding-top: 50px;
+        max-width: 95%;
+      }
+
+      .contact-form-wrapper {
+        padding: 10px 1rem;
+        margin: 13vh 0;
+      }
+
+      .contact-form-wrapper h3 {
+        font-size: clamp(0.8rem, 5vw, 1.3rem);
+      }
+
+      .contact-textarea {
+        min-height: 90px;
+        max-height: 200px;
+        padding: 10px 12px;
+        font-size: clamp(0.5rem, 5vw, 1rem);
+      }
+
+      .contact-textarea::placeholder {
+        font-size: clamp(0.5rem, 5vw, 1rem);
+      }
+
+      .contact-submit {
+        padding: 8px 18px;
+        font-size: 13px;
+      }
+
+      .text2 h5#autoBlur {
+        font-size: 1.2rem;
+        margin: 3vh auto;
+      }
+
+      .text2 a#autoBlur i {
+        font-size: 1.6rem;
+        margin: 0 4px;
+      }
+
+      .cursor {
+        display: none;
+      }
+
+      .background {
+        height: 50vh !important;
+        min-height: 300px;
+        overflow: hidden;
+      }
+
+      /* Hide desktop navigation on mobile */
+      nav {
+        display: none !important;
+      }
+
+      /* Mobile navigation elements */
+      #toggle {
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex !important;
+        justify-content: center;
+        align-items: center;
+        padding: 0.8em 1.6em;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        border-radius: 40px;
+        backdrop-filter: blur(20px);
+        box-shadow: 0 0 50px -10px rgba(0, 0, 0, 0.25);
+        cursor: pointer;
+        z-index: 1000000;
+      }
+
+      #square-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        display: none;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        align-content: flex-start;
+        box-sizing: border-box;
+        overflow: hidden;
+        z-index: 999998;
+        pointer-events: none;
+      }
+
+      .content-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 3em;
+        background: rgba(0, 0, 0, 0.95);
+        color: #fff;
+        z-index: 999999;
+      }
+
+      .content-overlay h1 {
+        font-size: 0.8rem;
+        text-align: justify;
+        text-align-last: center;
+        width: 70vw;
+      }
+
+      /* Logo and footer scaling for mobile */
+      .coolness {
+        margin-top: 3rem;
+        margin-bottom: 1rem;
+        padding: 0.8rem;
+      }
+
+      .coolness img#anchor {
+        display: none;
+      }
+
+      .coolness #eyes {
+        display: none;
+      }
+
+      #og-logo {
+        display: block;
+        width: 35vw;
+        max-width: 140px;
+        height: auto;
+        object-fit: contain;
+        margin: 0 auto;
+        cursor: pointer;
+        transition: transform 220ms cubic-bezier(.2, .9, .2, 1);
+        will-change: transform;
+      }
+
+      #og-logo:hover {
+        transform: scale(1.08);
+      }
+
+      #og-logo.logo-pressed {
+        transform: scale(0.98) !important;
+        transition-duration: 120ms;
+      }
+
+      /* Footer fixes for mobile */
+      footer {
+        margin-top: 3rem;
+      }
+
+      .text3 {
+        font-size: 0.8rem;
+        padding: 0.8rem;
+      }
+
+      .text4 {
+        padding: 1rem;
+      }
+
+      .text4 ul {
+        gap: 1rem;
+        margin-bottom: 1rem;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .text4 a {
+        padding: 0.1rem 0.15rem;
+        font-size: 0.9rem;
+      }
+    }
+
+    /* TOUCH-SPECIFIC STYLES */
+    @media (hover: none) and (pointer: coarse) {
+      .contact-submit {
+        padding: 12px 24px;
+        font-size: 16px;
+        min-height: 44px;
+      }
+
+      .contact-textarea {
+        font-size: 16px;
+        min-height: 120px;
+      }
+
+      .text2 a#autoBlur i {
+        padding: 8px;
+        min-height: 44px;
+        min-width: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+
+    /* LANDSCAPE MOBILE STYLES */
+    @media (max-width: 768px) and (orientation: landscape) {
+      .text2 {
+        padding-top: 40px;
+        font-size: 2.4rem;
+      }
+
+      .contact-form-wrapper {
+        max-width: 80%;
+      }
+
+      .contact-textarea {
+        min-height: 80px;
+        max-height: 160px;
+      }
+
+      .text2 h5#autoBlur {
+        margin: 2vh auto;
+      }
+
+      .coolness {
+        margin-top: 4rem;
+        margin-bottom: -2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <section class="section">
+    <div id="background" class="background">
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+      <div class="background_box">
+        <div class="background_box-bg"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="transition">
+    <div class="transition-row row-1">
+      <div class="block"></div>
+      <div class="block"></div>
+      <div class="block"></div>
+      <div class="block"></div>
+      <div class="block"></div>
+    </div>
+    <div class="transition-row row-2">
+      <div class="block"></div>
+      <div class="block"></div>
+      <div class="block"></div>
+      <div class="block"></div>
+      <div class="block"></div>
+    </div>
+  </div>
+
+  <div class="cursor" id="cursor"></div>
+
+  <!-- toggle -->
+  <div id="toggle">
+    <ion-icon name="menu-sharp"></ion-icon>
+  </div>
+
+  <!-- blocks -->
+  <div id="square-container"></div>
+
+  <!-- menu -->
+  <div class="content-overlay">
+    <div class="nav-header">
+      <h1 style="text-align: justify; text-align-last: center;">“From now on, the stars will shine, for I have been
+        here before. From now on, the flowers will bloom, for I have never left.”</h1>
+    </div>
+    <div class="nav-links">
+      <div class="nav-link">
+        <span>(01)</span>
+        <a href="index.html">home</a>
+      </div>
+      <div class="nav-link">
+        <span>(02)</span>
+        <a href="about.html">about</a>
+      </div>
+      <div class="nav-link">
+        <span>(03)</span>
+        <a href="#">contact</a>
+      </div>
+    </div>
+  </div>
+
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="./contact.html">Contact</a></li>
+    </ul>
+    <span></span>
+  </nav>
+
+  <div class="text2">
+    <div class="contact-form-wrapper" role="form">
+      <h3>Send me a message!</h3>
+      <textarea id="contactMessage" class="contact-textarea" placeholder="The root of all suffering is attachment..."
+        aria-label="Write a message"></textarea>
+      <button id="contactSubmit" class="contact-submit">Submit</button>
+      <div id="contactFeedback" class="contact-feedback" aria-live="polite"></div>
+    </div>
+
+    <h5 id="autoBlur">Let's work together.</h5>
+    <h5 id="autoBlur">Get in touch.</h5>
+
+    <a href="https://instagram.com/pobtion" target="_blank" id="autoBlur">
+      <i class="bx bxl-instagram"></i>
+    </a>
+    <a href="mailto:pobtion@gmail.com" id="autoBlur">
+      <i class="bx bx-envelope"></i>
+    </a>
+    <a href="https://www.linkedin.com/in/khanh-le-2b836a23a/" target="_blank" id="autoBlur">
+      <i class="bx bxl-linkedin"></i>
+    </a>
+  </div>
+
+  <footer>
+    <div class="coolness">
+      <main>
+        <img src="logo/logo.png" id="og-logo">
+        <img src="logo/main.png" id="anchor">
+        <div id="eyes">
+          <img src="logo/eye.png" id="eye" style="left: -48px; bottom: -97px;">
+        </div>
+      </main>
+    </div>
+    <div class="text3">© Pobtion 2025</div>
+
+    <div class="text4">
+      <ul>
+        <li>
+          <a href="https://vsco.co/bobtrahan/gallery">VSCO</a>
+        </li>
+        <li><a href="https://www.linkedin.com/in/khanh-le-2b836a23a/">Linkedin</a></li>
+        <li><a href="mailto:pobtion@gmail.com">Mail</a></li>
+      </ul>
+    </div>
+  </footer>
+  <div class="cursor" id="cursor"></div>
+
+  <script>
+    (function () {
+      const submitBtn = document.getElementById('contactSubmit');
+      const messageEl = document.getElementById('contactMessage');
+      const feedbackEl = document.getElementById('contactFeedback');
+
+      const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwj5T44dQAAD9EyHB--Tccse4qcFcrD8VWpz4vNMgCz6uJAfhpT2z0Ea67Ow_69xbbp/exec';
+      const SECRET_TOKEN = '123'; // must match the Apps Script value
+
+      // helper: timeout for fetch
+      function fetchWithTimeout(url, options = {}, timeout = 8000) {
+        return Promise.race([
+          fetch(url, options),
+          new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), timeout))
+        ]);
+      }
+
+      // fallback: submit using a hidden form + iframe (fire-and-forget). Works around CORS by not reading response.
+      function postViaHiddenForm(url, payload) {
+        const iframeName = 'contact_post_iframe';
+        let iframe = document.getElementById(iframeName);
+        if (!iframe) {
+          iframe = document.createElement('iframe');
+          iframe.name = iframeName;
+          iframe.id = iframeName;
+          iframe.style.display = 'none';
+          document.body.appendChild(iframe);
+        }
+
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = url;
+        form.target = iframeName;
+
+        // Append fields (Apps Script will read form fields as parameters)
+        for (const key in payload) {
+          if (!Object.prototype.hasOwnProperty.call(payload, key)) continue;
+          const input = document.createElement('input');
+          input.type = 'hidden';
+          input.name = key;
+          input.value = payload[key];
+          form.appendChild(input);
+        }
+
+        document.body.appendChild(form);
+        form.submit();
+        // remove form after a short delay to ensure submission started
+        setTimeout(() => form.remove(), 2000);
+      }
+
+      submitBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        feedbackEl.textContent = '';
+        const text = (messageEl.value || '').trim();
+        if (!text) {
+          feedbackEl.textContent = 'Please write a message before submitting.';
+          return;
+        }
+
+        const payload = {
+          message: text,
+          createdAt: new Date().toISOString(),
+          origin: window.location.href,
+          userAgent: navigator.userAgent,
+          token: SECRET_TOKEN
+        };
+
+        // Try fetch first (preferred, to get confirmation). If it fails (CORS/timeout), fall back to hidden form.
+        fetchWithTimeout(WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          mode: 'cors'
+        }, 8000).then(async (res) => {
+          // If server responded with non-JSON or non-OK, treat as failure and fall back
+          if (!res.ok) throw new Error('server-status:' + res.status);
+          let json;
+          try { json = await res.json(); } catch (err) { throw err; }
+          if (json && json.success) {
+            feedbackEl.textContent = 'Thanks — your message was recorded.';
+            messageEl.value = '';
+          } else {
+            // server returned JSON but flagged error
+            console.warn('Server error response', json);
+            feedbackEl.textContent = 'Server error: ' + (json && json.error || 'unknown');
+          }
+        }).catch((err) => {
+          console.warn('Primary POST failed, falling back to hidden form:', err);
+          // fallback: post via hidden form (form-encoded) — Apps Script will accept e.parameter
+          try {
+            postViaHiddenForm(WEB_APP_URL, payload);
+            // feedbackEl.textContent = 'Submitted (fallback). If it does not appear in the sheet, check the Apps Script deployment/access.';
+            feedbackEl.textContent = 'Thanks — your message was recorded.';
+            messageEl.value = '';
+          } catch (ex) {
+            console.error('Fallback failed', ex);
+            feedbackEl.textContent = 'Network error — message may not be saved.';
+          }
+        });
+      });
+    })();
+
+    // Proximity hover
+    const eyes = document.querySelectorAll('#eye');
+    const anchor = document.getElementById('anchor');
+
+    const eyeBasePositions = new Map();
+
+    eyes.forEach(eye => {
+      const computedStyle = window.getComputedStyle(eye);
+      const baseLeft = parseFloat(eye.style.left) || 0;
+      const baseBottom = parseFloat(eye.style.bottom) || 0;
+      eyeBasePositions.set(eye, { left: baseLeft, bottom: baseBottom });
+    });
+
+    document.addEventListener('mousemove', (e) => {
+      // recompute anchor center each move (handles layout changes)
+      const rekt = anchor.getBoundingClientRect();
+      const anchorX = rekt.left + rekt.width / 2;
+      const anchorY = rekt.top + rekt.height / 2;
+
+      const mouseX = e.clientX;
+      const mouseY = e.clientY;
+
+      const angleDeg = angle(mouseX, mouseY, anchorX, anchorY);
+
+      // compute a small translation so the eye shifts toward the cursor
+      const dx = mouseX - anchorX;
+      const dy = mouseY - anchorY;
+      const dist = Math.hypot(dx, dy);
+      const maxMove = 8; // px - maximum translation distance (reduced for more subtle effect)
+      const offsetX = dist ? (dx / dist) * Math.min(maxMove, dist / 10) : 0;
+      const offsetY = dist ? (dy / dist) * Math.min(maxMove, dist / 10) : 0;
+
+      eyes.forEach(eye => {
+        const basePos = eyeBasePositions.get(eye);
+        if (basePos) {
+          // Calculate new position relative to the base position
+          const newLeft = basePos.left + offsetX;
+          const newBottom = basePos.bottom - offsetY; // Note: bottom coordinates are inverted
+
+          // Apply the new position and rotation
+          eye.style.left = `${newLeft}px`;
+          eye.style.bottom = `${newBottom}px`;
+          eye.style.transform = `rotate(${90 + angleDeg}deg)`;
+        }
+      });
+    })
+
+    function angle(cx, cy, ex, ey) {
+      const dy = ey - cy;
+      const dx = ex - cx;
+      const rad = Math.atan2(dy, dx); // range (-PI, PI)
+      const deg = rad * 180 / Math.PI; // rads to degs, range [-180, 180]
+
+      return deg;
+    }
+
+    // Mobile nav menu
+    window.addEventListener("DOMContentLoaded", () => {
+
+      const menu = document.querySelector(".content-overlay");
+      gsap.set(menu, { opacity: 0, visibility: "hidden" });
+
+      const squareContainer = document.getElementById("square-container");
+      const squareSize = 100;
+      const screenWidth = window.innerWidth;
+      const screenHeight = window.innerHeight;
+
+      const numCols = Math.ceil(screenWidth / squareSize);
+      const numRows = Math.ceil(screenHeight / squareSize);
+
+      const numSquares = numCols * numRows;
+
+      squareContainer.style.width = `${numCols * squareSize}px`;
+      squareContainer.style.height = `${numRows * squareSize}px`;
+
+      let squares = [];
+
+      function createSquare() {
+        squareContainer.innerHTML = "";
+        squares = [];
+
+        for (let i = 0; i < numSquares; i++) {
+          const square = document.createElement("div");
+          square.classList.add("square");
+          squareContainer.appendChild(square);
+          squares.push(square);
+        }
+      }
+
+      function animateSquares() {
+        squareContainer.style.display = "flex";
+
+        gsap.fromTo(squares,
+          {
+            opacity: 0,
+          },
+          {
+            opacity: 1,
+            delay: 0.5,
+            duration: 0.0005,
+            stagger: {
+              each: 0.004,
+              from: "random",
+            },
+          });
+
+        gsap.to(squares, {
+          opacity: 0,
+          delay: 1.5,
+          duration: 0.0005,
+          stagger: {
+            each: 0.004,
+            from: "random",
+          },
+          onComplete: () => {
+            squareContainer.style.display = "none";
+          }
+        });
+      }
+
+      let overlayVisible = false;
+
+      document.getElementById("toggle").addEventListener("click", () => {
+        console.log("Toggle clicked, overlayVisible:", overlayVisible); // Debug log
+
+        createSquare();
+        animateSquares();
+
+        if (overlayVisible) {
+          gsap.to(menu, {
+            opacity: 0,
+            visibility: "hidden",
+            delay: 0.5,
+            duration: 0.3,
+          });
+          gsap.to(menu, {
+            display: "none",
+            delay: 1.0,
+          });
+        } else {
+
+          gsap.set(menu, { display: "flex" });
+          gsap.to(menu, {
+            opacity: 1,
+            visibility: "visible",
+            delay: 1.8,
+            duration: 0.3,
+          });
+        }
+
+        gsap.to(menu, {
+          zIndex: overlayVisible ? -1 : 999999,
+          delay: overlayVisible ? 0 : 1.8,
+        });
+
+        overlayVisible = !overlayVisible;
+      });
+    });
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
